@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURELIA — Make it mean something.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ed;--ink:#1a1a1a;--card:#fff;--a:#ff5a36;--b:#7c5cff;--c:#ffd23f;--d:#2ec4b6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15131a;--ink:#f7f4ed;--card:#221f2b}}
+:root[data-theme=night]{--bg:#15131a;--ink:#f7f4ed;--card:#221f2b}
+:root[data-theme=cream],:root[data-theme=sun],:root[data-theme=grape],:root[data-theme=mint]{--ink:#1a1a1a;--card:#fff}
+:root[data-theme=sun]{--bg:#fff0b8}
+:root[data-theme=grape]{--bg:#ece5ff;--a:#7c5cff;--b:#ff5a36}
+:root[data-theme=mint]{--bg:#dff6ee;--a:#1fa89b;--b:#ff5a36}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .5s,color .5s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+em{font-family:Georgia,serif;font-style:italic;color:var(--a)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:var(--bg);border-bottom:2px solid var(--ink)}
+.logo{font-weight:800;font-size:1.6rem;text-decoration:none}
+.logo span{display:inline-block;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.logo:hover span{transform:rotate(360deg) scale(1.3)}
+nav{display:flex;gap:18px;align-items:center;font-weight:700}
+nav a{text-decoration:none}nav a:hover{color:var(--a);text-decoration:wavy underline}
+.pill{border:2px solid var(--ink);background:var(--c);color:#1a1a1a;border-radius:99px;padding:8px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.pill:hover{transform:translate(-2px,-2px) rotate(-3deg);box-shadow:5px 5px 0 var(--ink)}
+.pill:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+#pg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:0;height:6px;width:0;background:var(--a);z-index:19}
+#pg i{position:absolute;right:-14px;top:-14px;font-style:normal;font-size:20px;transform:rotate(45deg)}
+.hero{position:relative;min-height:88vh;padding:8vh 5vw 12vh;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.85rem;margin-bottom:18px}
+h1{font-size:clamp(3rem,9.5vw,8rem);line-height:.95;font-weight:800;letter-spacing:-.03em}
+.w{display:inline-block;white-space:nowrap;margin-right:.22em}
+.l{display:inline-block;transition:transform .35s cubic-bezier(.3,1.9,.5,1),color .2s;cursor:default}
+.hero p.sub{font-size:1.2rem;max-width:34em;margin:22px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.dots{margin-top:26px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:.85rem}
+.dots button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);transition:transform .2s}
+.dots button:hover{transform:scale(1.4) rotate(20deg)}
+.mas{position:relative;justify-self:center;width:min(300px,70vw);cursor:pointer;animation:float 4s ease-in-out infinite;user-select:none}
+.mas svg{width:100%;display:block;overflow:visible}
+.mas.boing{animation:boing .6s}
+.bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px 14px;width:max-content;max-width:240px;font-weight:700;font-size:.9rem;text-align:center}
+.stk{position:absolute;width:64px;height:64px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.8rem;cursor:grab;touch-action:none;color:#1a1a1a;box-shadow:3px 3px 0 var(--ink);z-index:3;animation:spin 9s linear infinite}
+.stk.g{cursor:grabbing;animation-play-state:paused;transform:scale(1.2)}
+.mq{overflow:hidden;background:var(--ink);color:var(--bg);white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:0 -3vw;font-weight:800;font-size:1.6rem}
+.mq div{display:inline-block;animation:mq 20s linear infinite}.mq:hover div{animation-play-state:paused}
+.sec{padding:12vh 5vw 4vh}
+.sec h2{font-size:clamp(2rem,5.5vw,4.2rem);line-height:1;letter-spacing:-.02em;max-width:14em;margin:10px 0 14px}
+.sec>p{max-width:36em;font-size:1.1rem;margin-bottom:30px}
+.kick{font-weight:700;color:var(--b)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.work{display:block;text-decoration:none;background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:22px;box-shadow:8px 8px 0 var(--ink);transition:transform .15s;transform-style:preserve-3d}
+.work .art{height:190px;border-radius:18px;border:2px solid var(--ink);display:grid;place-items:center;font-size:4.5rem;margin-bottom:16px;transition:transform .3s}
+.work:hover .art{transform:scale(1.04) rotate(-2deg)}
+.work h3{font-size:2.2rem}.work small{font-weight:700;opacity:.7}
+.slot{background:var(--ink);color:var(--bg);border-radius:32px;padding:clamp(20px,4vw,44px);margin:0 5vw}
+.slot h2{margin-top:0}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+.reel{background:var(--bg);color:var(--ink);border-radius:18px;padding:12px 16px;min-height:96px;border:3px solid var(--c)}
+.reel b{display:block;font-size:.7rem;letter-spacing:.12em;color:var(--b)}
+.reel span{display:block;font-size:1.35rem;font-weight:800;margin-top:6px}
+.reel.spin span{filter:blur(1.5px);transform:translateY(-3px)}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.svc{perspective:900px;height:260px;border:0;background:none;padding:0;text-align:left}
+.svc .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.svc.on .in{transform:rotateY(180deg)}
+.svc:hover .in{transform:rotate(-2deg) scale(1.03)}.svc.on:hover .in{transform:rotateY(180deg) scale(1.03)}
+.f,.k{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px 6px 0 var(--ink)}
+.f{background:var(--card)}.k{transform:rotateY(180deg);color:#1a1a1a;font-weight:700;font-size:1.1rem}
+.f h3{font-size:1.6rem;margin:4px 0}.f .n{font-weight:800;color:var(--b)}.f .ic{font-size:2rem}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{position:relative;text-align:left;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:20px;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.step:hover{transform:translateY(-8px) rotate(1.5deg)}
+.step small{font-weight:800;color:var(--b)}.step h3{font-size:1.5rem;margin:6px 0}
+.step.done{background:var(--d);color:#1a1a1a}.step.done::after{content:"DONE ✓";position:absolute;right:10px;top:10px;border:2px solid #1a1a1a;border-radius:8px;padding:2px 8px;font-weight:800;transform:rotate(12deg);animation:stamp .3s}
+#pmsg{margin-top:16px;font-weight:800;min-height:1.5em}
+.quote{background:var(--c);color:#1a1a1a;border:3px solid var(--ink);border-radius:28px;padding:30px;font-size:clamp(1.4rem,3.5vw,2.6rem);font-weight:800;line-height:1.1;box-shadow:8px 8px 0 var(--ink);cursor:pointer;width:100%;text-align:left}
+.quote:hover{transform:rotate(-1deg)}
+.quote small{display:block;font-size:.85rem;margin-top:12px;opacity:.7}
+.contact{text-align:center;padding:14vh 5vw}
+.contact h2{margin:10px auto 18px}.contact .btns{justify-content:center}
+.mail{display:inline-block;margin-top:26px;font-size:clamp(1.1rem,3vw,1.8rem);font-weight:800;margin-inline:10px}
+.big{margin-top:36px;background:var(--a);color:#fff;border:3px solid var(--ink);border-radius:99px;padding:14px 28px;font-weight:800;font-size:1.1rem;box-shadow:5px 5px 0 var(--ink)}
+.big:hover{animation:wob .25s infinite alternate}
+footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:24px 5vw;border-top:2px solid var(--ink);font-weight:700}
+footer nav{gap:14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.spk{position:fixed;pointer-events:none;z-index:49;animation:fade .8s forwards;font-size:18px}
+#t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;z-index:60;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+#t.s{transform:translate(-50%,0)}
+.chaos .work,.chaos .svc,.chaos .step,.chaos .reel,.chaos h2,.chaos .quote,.chaos .mas{animation:wob .3s infinite alternate}
+.chaos .svc:nth-child(2n),.chaos .step:nth-child(2n),.chaos .reel:nth-child(2n){animation-direction:alternate-reverse;animation-duration:.4s}
+.chaos .mq div{animation-duration:3s}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+@keyframes boing{30%{transform:scale(1.25,.75)}60%{transform:scale(.85,1.2)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes wob{from{transform:rotate(-2.5deg) translateY(-3px)}to{transform:rotate(2.5deg) translateY(3px)}}
+@keyframes fade{to{opacity:0;transform:translateY(-30px) rotate(90deg) scale(.4)}}
+@keyframes stamp{from{transform:scale(3) rotate(12deg);opacity:0}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:60px}nav a{display:none}.mas{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div id="pg"><i>🚀</i></div>
+<header>
+  <a class="logo" href="#top" aria-label="aurelia"><span>✳</span> aurelia</a>
+  <nav><a href="#work">Work</a><a href="#slot">Idea machine</a><a href="#services">Services</a><a href="#studio">Studio</a><a class="pill" href="#contact">Let’s talk ↗</a></nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div>
+    <span class="tag">Independent creative studio · Mumbai / everywhere</span>
+    <h1 id="h1">Make it mean something.</h1>
+    <p class="sub">We make brands, digital experiences and little internet moments that are hard to scroll past, and even harder to forget. <b>(Psst: hover the headline. Poke the blob. Drag the stickers.)</b></p>
+    <div class="btns"><a class="pill" href="#work">Meet our work ↗</a><a class="pill" href="#slot" style="background:var(--d)">Play the idea machine 🎰</a></div>
+    <div class="dots" role="group" aria-label="Pick a vibe">Pick a vibe:
+      <button style="background:#f7f4ed" data-t="cream" aria-label="Cream"></button>
+      <button style="background:#ffd23f" data-t="sun" aria-label="Sun"></button>
+      <button style="background:#7c5cff" data-t="grape" aria-label="Grape"></button>
+      <button style="background:#2ec4b6" data-t="mint" aria-label="Mint"></button>
+      <button style="background:#15131a" data-t="night" aria-label="Night"></button>
+    </div>
+  </div>
+  <div class="mas" id="mas" role="button" aria-label="Poke Aury the mascot" tabindex="0">
+    <div class="bub" id="bub">Hi! I’m Aury. Poke me. 👉</div>
+    <svg viewBox="0 0 200 200"><path d="M100 10c50 0 90 35 90 95s-40 85-90 85S10 165 10 105 50 10 100 10z" fill="var(--a)" stroke="#1a1a1a" stroke-width="5"/><circle cx="70" cy="85" r="22" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><circle cx="130" cy="85" r="22" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><circle class="p" data-x="70" cx="70" cy="85" r="9" fill="#1a1a1a"/><circle class="p" data-x="130" cx="130" cy="85" r="9" fill="#1a1a1a"/><path id="mo" d="M70 135q30 25 60 0" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="stk" style="left:4%;top:8%;background:var(--c)">✳</div>
+  <div class="stk" style="left:46%;top:76%;background:var(--d)">✦</div>
+  <div class="stk" style="right:6%;top:10%;background:var(--b);color:#fff">✿</div>
+  <div class="stk" style="left:30%;top:84%;background:#ff9ec7">♡</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>MAKE GOOD THINGS HAPPEN ✳ SMALL STUDIO. BIG IDEAS. ✦ MAKE GOOD THINGS HAPPEN ✳ SMALL STUDIO. BIG IDEAS. ✦ MAKE GOOD THINGS HAPPEN ✳ SMALL STUDIO. BIG IDEAS. ✦ MAKE GOOD THINGS HAPPEN ✳ SMALL STUDIO. BIG IDEAS. ✦ </div></div>
+
+<section class="sec" id="work">
+  <span class="kick rv">01 / The playground</span>
+  <h2 class="rv">A few things we’ve <em>made up &amp; made real.</em></h2>
+  <p class="rv">Concepts, experiments and digital spaces with their own point of view. Independent concept projects, not commissioned client work.</p>
+  <div class="grid">
+    <a class="work rv" href="https://pranitinaidu0310-collab.github.io/sora-cafe/" target="_blank" rel="noopener"><div class="art" style="background:var(--c)">☕</div><small>Concept / Hospitality</small><h3>SŌRA ↗</h3><p>A softer kind of coffee ritual. Brand concept · Website · Digital experience</p></a>
+    <a class="work rv" href="https://pranitinaidu0310-collab.github.io/luna-boutique/" target="_blank" rel="noopener"><div class="art" style="background:#ff9ec7">🌙</div><small>Concept / Lifestyle</small><h3>LŪNA ↗</h3><p>The art of the everyday. Brand identity · Social creative · Website</p></a>
+  </div>
+</section>
+
+<section class="slot" id="slot">
+  <span class="kick" style="color:var(--c)">02 / The idea machine</span>
+  <h2>Need a campaign idea? <em>Pull the lever.</em></h2>
+  <p>Our creative team is 40% coffee, 60% questionable ideas. Spin for a fresh one.</p>
+  <div class="reels">
+    <div class="reel"><b>FORMAT</b><span id="r0">?</span></div>
+    <div class="reel"><b>BRAND</b><span id="r1">?</span></div>
+    <div class="reel"><b>TWIST</b><span id="r2">?</span></div>
+  </div>
+  <div class="btns"><button class="pill" id="pull">Pull the lever 🎰</button><a class="pill" id="pitch" href="mailto:aureliaweb0310@gmail.com" style="background:var(--d)">Pitch it to Aurelia ↗</a></div>
+</section>
+
+<section class="sec" id="services">
+  <span class="kick rv">03 / The creative menu</span>
+  <h2 class="rv">Good ideas deserve <em>more than just a logo.</em></h2>
+  <p class="rv">From the first spark to the final pixel, we turn “what if?” into “look at this.” <b>Tap a card to see what it really means.</b></p>
+  <div class="sv">
+    <button class="svc rv"><div class="in"><div class="f"><span class="ic">↗</span><div><span class="n">01</span><h3>Digital experiences</h3>Websites that look lovely, work smoothly, and make people want to stay.</div></div><div class="k" style="background:var(--c)">Translation: a website so good your mum screenshots it.</div></div></button>
+    <button class="svc rv"><div class="in"><div class="f"><span class="ic">✳</span><div><span class="n">02</span><h3>Brand identity</h3>A visual world with a voice, a vibe, and a point of view all its own.</div></div><div class="k" style="background:#ff9ec7">Translation: a logo, yes, plus a whole personality. Therapy not included.</div></div></button>
+    <button class="svc rv"><div class="in"><div class="f"><span class="ic">♡</span><div><span class="n">03</span><h3>Social &amp; content</h3>Scroll-stopping creative that feels unmistakably like your brand.</div></div><div class="k" style="background:var(--d)">Translation: posts people actually send to the group chat.</div></div></button>
+    <button class="svc rv"><div class="in"><div class="f"><span class="ic">✦</span><div><span class="n">04</span><h3>Campaigns &amp; ideas</h3>Thoughtful concepts, playful storytelling, and launches with a little spark.</div></div><div class="k" style="background:var(--a);color:#fff">Translation: big ideas with confetti-cannon energy.</div></div></button>
+  </div>
+</section>
+
+<section class="sec" id="studio">
+  <span class="kick rv">04 / Hello, we’re AURELIA</span>
+  <h2 class="rv">Serious about the work. <em>Never boring about it.</em></h2>
+  <p class="rv">Good design should do more than look pretty. It should make people feel something, make things clearer, and give a brand its own little corner of the world. We mix strategy, design and digital craft to make thoughtful things with a little extra personality.</p>
+  <button class="quote rv" id="q">“A little unexpected is a very good thing.”<small>Tap for another studio wisdom ↻</small></button>
+</section>
+
+<section class="sec" id="process">
+  <span class="kick rv">05 / The recipe</span>
+  <h2 class="rv">A process. <em>Not a factory.</em></h2>
+  <p class="rv">No copy-paste formula. Just a thoughtful process that leaves room for the good surprises. <b>Tick all four to become a creative director.</b></p>
+  <div class="pr">
+    <button class="step rv"><small>01 — GET CURIOUS</small><h3>Listen &amp; learn</h3>We get to know your world, your people, and what you’re really trying to say.</button>
+    <button class="step rv"><small>02 — FIND THE SPARK</small><h3>Think &amp; explore</h3>We connect dots, test directions, and find the idea worth building around.</button>
+    <button class="step rv"><small>03 — MAKE MAGIC</small><h3>Design &amp; craft</h3>We bring the idea to life with intention, detail, and a healthy dose of play.</button>
+    <button class="step rv"><small>04 — SEND IT OUT</small><h3>Launch &amp; grow</h3>We make it real, get it out there, and give it room to do its thing.</button>
+  </div>
+  <div id="pmsg"></div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="kick">06 / The next good thing</span>
+  <h2>Got a good idea? <em>Let’s make a scene.</em></h2>
+  <p style="max-width:32em;margin:0 auto 24px;font-size:1.1rem">Have a business, a big dream, or a half-formed idea scribbled somewhere? We would love to hear about it.</p>
+  <div class="btns"><a class="pill" href="mailto:aureliaweb0310@gmail.com">Say hello by email ↗</a><a class="pill" style="background:var(--d)" href="https://wa.me/917045301742" target="_blank" rel="noopener">WhatsApp us ↗</a></div>
+  <div><a class="mail" href="mailto:aureliaweb0310@gmail.com">aureliaweb0310@gmail.com</a><a class="mail" href="tel:+917045301742">+91 70453 01742</a></div>
+  <button class="big" id="chaos">🚨 Do NOT press this</button>
+</section>
+</main>
+
+<footer><span><b>aurelia</b> · Where vision becomes influence. © 2026</span><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#contact">Contact ↗</a></nav></footer>
+<div id="t" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pick=a=>a[Math.floor(Math.random()*a.length)];
+const COL=["#ff5a36","#7c5cff","#ffd23f","#2ec4b6","#ff9ec7"];
+/* toast */
+let tt;function toast(m){const t=$("#t");t.textContent=m;t.classList.add("s");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("s"),2600)}
+/* confetti */
+const cv=$("#cf"),cx=cv.getContext("2d");let P=[];
+function fit(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",fit);fit();
+function burst(x,y,n=40){for(let i=0;i<n;i++)P.push({x,y,vx:(Math.random()-.5)*13,vy:-Math.random()*11-2,r:Math.random()*6,c:pick(COL),s:6+Math.random()*8,l:90+Math.random()*40})}
+(function tick(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});requestAnimationFrame(tick)})();
+addEventListener("click",e=>{if(!e.target.closest("a"))burst(e.clientX,e.clientY,26)});
+/* sparkle trail */
+let last=0;addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||Date.now()-last<60)return;last=Date.now();const s=document.createElement("span");s.className="spk";s.textContent=pick(["✦","✳","✿","♡"]);s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;color:${pick(COL)}`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
+/* bouncy headline */
+$("#h1").innerHTML=$("#h1").textContent.split(" ").map(w=>`<span class="w">${[...w].map(c=>`<span class="l">${c}</span>`).join("")}</span>`).join(" ");
+$$(".l").forEach(l=>{const go=()=>{l.style.transform=`translateY(${-18-Math.random()*20}px) rotate(${(Math.random()-.5)*50}deg) scale(1.2)`;l.style.color=pick(COL);setTimeout(()=>{l.style.transform="";l.style.color=""},500)};l.addEventListener("pointerenter",go);l.addEventListener("click",go)});
+/* mascot */
+const mas=$("#mas"),ps=$$(".p"),svg=mas.querySelector("svg"),mo=$("#mo");
+addEventListener("pointermove",e=>{const r=svg.getBoundingClientRect(),k=r.width/200;ps.forEach(p=>{const cxp=r.left+p.dataset.x*k,cyp=r.top+85*k,dx=e.clientX-cxp,dy=e.clientY-cyp,a=Math.atan2(dy,dx),d=Math.min(11,Math.hypot(dx,dy)/25);p.setAttribute("cx",+p.dataset.x+Math.cos(a)*d);p.setAttribute("cy",85+Math.sin(a)*d)})});
+const SAY=["Did you just poke me?! 😳","Make the logo bigger. Just kidding. Never.","I’ve stared at this pixel for 3 hours.","Have you tried making it pop? 💥","I run on oat lattes and spite.","Snack break? Snack break.","That’s my good side. Both of them.","Brainstorm! Brain… storm! ⛈️","Ask me about kerning. Please don’t."];
+function poke(){$("#bub").textContent=pick(SAY);mas.classList.remove("boing");void mas.offsetWidth;mas.classList.add("boing");mo.setAttribute("d","M72 128q28 44 56 0z");mo.setAttribute("fill","#1a1a1a");setTimeout(()=>{mo.setAttribute("d","M70 135q30 25 60 0");mo.setAttribute("fill","none")},900)}
+mas.addEventListener("click",poke);mas.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();poke()}});
+/* draggable stickers */
+$$(".stk").forEach(s=>{let ox,oy;s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);const r=s.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;s.classList.add("g");s.style.right="auto"};
+s.onpointermove=e=>{if(!s.classList.contains("g"))return;const h=s.parentNode.getBoundingClientRect();s.style.left=e.clientX-h.left-ox+"px";s.style.top=e.clientY-h.top-oy+"px"};
+s.onpointerup=e=>{s.classList.remove("g");burst(e.clientX,e.clientY,14)}});
+/* themes */
+$$(".dots button").forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.t;toast("Vibe changed ✨")});
+/* tilt cards */
+$$(".work").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
+/* slot machine */
+const R=[["Billboard","TikTok series","Pop-up shop","Radio jingle","Website","Packaging","Flash mob"],["a sleepy oat milk brand","an overconfident sneaker","a very shy bank","a dramatic tea company","time-travelling toothpaste","a very serious cheese","a premium rock"],["starring a dramatic pigeon","that only works on Tuesdays","narrated by a houseplant","with a secret handshake","powered by pure vibes","that smells like Mumbai rain","but everything is slightly tilted"]];
+let busy=0;
+$("#pull").onclick=()=>{if(busy)return;busy=1;let done=0;const out=[];
+R.forEach((arr,i)=>{const el=$("#r"+i),box=el.parentNode;box.classList.add("spin");let n=0;const t=setInterval(()=>{el.textContent=pick(arr);if(++n>10+i*9){clearInterval(t);box.classList.remove("spin");out[i]=el.textContent;if(++done===3){busy=0;burst(innerWidth/2,innerHeight/2,70);toast("Genius. Ship it. 🚀");$("#pitch").href="mailto:aureliaweb0310@gmail.com?subject="+encodeURIComponent("Campaign idea: "+out[0])+"&body="+encodeURIComponent(`Hi Aurelia! My idea: a ${out[0]} for ${out[1]}, ${out[2]}. Let’s talk!`)}}},70)})};
+/* quotes */
+const Q=["A little unexpected is a very good thing.","Make it bold. Then make it kind.","If it doesn’t spark joy, add glitter.","Good design is invisible. Great design waves hello.","Never trust a brief that says “make it pop.” Then make it pop.","Every blank page is just a party waiting to happen."];
+let qi=0;$("#q").onclick=()=>{qi=(qi+1)%Q.length;$("#q").innerHTML=`“${Q[qi]}”<small>Tap for another studio wisdom ↻</small>`};
+/* process checklist */
+$$(".step").forEach(s=>s.onclick=()=>{s.classList.toggle("done");const all=$$(".step").every(x=>x.classList.contains("done"));$("#pmsg").textContent=all?"🎉 Look at you. Creative director energy. Now email us.":"";if(all)burst(innerWidth/2,innerHeight/3,100)});
+/* chaos */
+$("#chaos").onclick=()=>{const on=document.body.classList.toggle("chaos");$("#chaos").textContent=on?"😮‍💨 Okay, calm down":"🚨 Do NOT press this";toast(on?"We told you. CHAOS MODE ON 🌀":"Phew. Back to professionalism.");if(on)for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight/2,40),i*180)};
+/* reveal + progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});$$(".rv").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>{$("#pg").style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+/* konami */
+let kk=[],K="ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightba";addEventListener("keydown",e=>{kk.push(e.key);kk=kk.slice(-10);if(kk.join("")===K){$("#chaos").click()}});
+</script>
+</body>
+</html>
